@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stillwater · AlwaysTrue</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f8f7f2;color:#1c332f;font:16px/1.5 "Segoe UI",sans-serif}
+header,main{width:min(1150px,90%);margin:auto}
+header,.brand,figcaption,.line,.facts{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:22px 0;border-bottom:1px solid #cdd3ca;color:#52645e;font-size:14px}
+.brand{font:bold 25px Georgia;color:#163b34;letter-spacing:-1px}
+main{display:grid;grid-template-columns:1.05fr 1fr;gap:6%;align-items:center;padding:clamp(36px,6vh,76px) 0}
+figure,article{min-width:0;margin:0}
+canvas{width:100%;display:block;border-radius:5px}
+figcaption{font-size:13px;color:#566360;margin-top:12px}
+small{font-size:12px;text-transform:uppercase;letter-spacing:1.6px;font-weight:650;color:#526963}
+h1,h2{font:normal clamp(50px,5.6vw,80px)/1 Georgia,serif;letter-spacing:-.05em;margin:10px 0 16px}
+h2{font-size:28px;letter-spacing:-.035em;margin:0}
+p{color:#53635e;margin:0;max-width:48ch}
+.facts{margin:26px 0 32px;justify-content:start;gap:8%}
+.facts div+div{border-left:1px solid #cad3cb;padding-left:8%}
+strong{display:block;font-size:18px;font-weight:600;margin-top:4px}
+section{background:#fffefa;border:1px solid #d6dcd3;border-radius:14px;padding:24px}
+.badge{background:#dfefe4;color:#165e43;padding:5px 11px;border-radius:20px;font-size:13px;font-weight:600}
+.meta{font-size:14px;margin:8px 0 18px}
+.line{margin:10px 0;font-size:15px}
+b{font-weight:600;text-align:right}
+footer{border-top:1px solid #dbe0d9;margin-top:19px;padding-top:15px}
+code{display:block;overflow-wrap:anywhere;font:14px/1.5 Consolas,monospace;margin:5px 0 12px}
+a{color:#236151;text-underline-offset:4px;font-weight:600;font-size:14px}
+@media(max-width:900px){main{grid-template-columns:1fr;max-width:570px;gap:32px}canvas{aspect-ratio:5/4;object-fit:cover;height:auto}}
+@media(max-width:520px){header{font-size:12px}.brand{font-size:21px;gap:6px}section{padding:16px}.facts{gap:4%}.facts div+div{padding-left:4%}strong{font-size:16px}.line{font-size:14px}h2{font-size:23px}small{font-size:11px}}
+</style>
+<script type="module" src="/art.js"></script>
+<script type="module" src="/payment.js"></script>
+</head>
+<body>
+<header>
+  <div class="brand"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+    <circle cx="13" cy="21" r="11"/><circle cx="23" cy="21" r="11"/><circle cx="18" cy="12" r="11"/>
+  </svg>AlwaysTrue</div>
+  Shared collection
+</header>
+<main>
+  <figure>
+    <canvas width="1200" height="1350" role="img" aria-label="An orange sun above misty blue mountains and a still lake"></canvas>
+    <figcaption><i>Stillwater</i><span>Placeholder artwork</span></figcaption>
+  </figure>
+  <article>
+    <small>Artwork restoration</small>
+    <h1>Stillwater</h1>
+    <p>The friends share a wallet. To pay the restorer, they sign the same transaction agreeing to the amount and recipient.</p>
+    <div class="facts">
+      <div><small>Restoration cost</small><strong>25 test ADA</strong></div>
+      <div><small>Approval rule</small><strong>2 of 3 friends required</strong></div>
+    </div>
+    <section aria-live="polite">
+      <div id="message">Checking saved payment evidence…</div>
+      <div id="receipt" hidden>
+        <div class="line"><h2>Payment record</h2><span class="badge">✓ Confirmed</span></div>
+        <p class="meta" id="source"></p>
+        <div class="line">Paid to restorer<b id="paid"></b></div>
+        <div class="line">Remaining in wallet<b id="remaining"></b></div>
+        <div class="line">Wallet token retained<b id="token"></b></div>
+        <footer><small>Transaction hash</small><code id="hash"></code></footer>
+      </div>
+      <a href="/evidence/payment.json" target="_blank" rel="noopener">View saved evidence ↗</a>
+    </section>
+  </article>
+</main>
+</body>
+</html>
