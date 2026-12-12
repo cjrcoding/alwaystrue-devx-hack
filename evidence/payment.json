@@ -1,0 +1,214 @@
+{
+  "network": "Local Yaci",
+  "commit": "a1d8ece",
+  "block": {
+    "time": 1797118173,
+    "height": 53,
+    "number": 53,
+    "hash": "a7e31be49275798da43bc7e2dc3fd76fad222ee3ba48a3e39de09ec81e536890",
+    "slot": 1844,
+    "epoch": 3,
+    "era": 7,
+    "epoch_slot": 44,
+    "slot_leader": "7301761068762f5900bde9eb7c1c15b09840285130f5b0f53606cc57",
+    "size": 6826,
+    "tx_count": 1,
+    "output": "196282725",
+    "fees": "489501",
+    "block_vrf": "vrf_vk1xxqtt9sxjxznkmp5q58kl4m9qx6n58r57n88nnkj57e9k5rm5q9s2sdcw5",
+    "op_cert": "b0fd3b32121e68e5c3a6513d2d399768c5b2e5fe240a7450ac6c0b09b0591669",
+    "op_cert_counter": "0",
+    "op_cert_kes_period": 0,
+    "op_cert_sigma": "1fe7fd52f67380d6b650debf93c5d0121140058b877fba9bdfbaaef82303f3bdaabf56a441f90e95fb9fbc83fb92b043f55ef79a270c1aaa18296a8a603b6b06",
+    "previous_block": "488b931465733cc7a343bc9519545e7f1c7b1b35c4c683e3a0914156764ae725",
+    "next_block": "e77bb7673aa1e2f9db8ac77beaf318fc7afa21632e135eb6be12bbe6b97aeb2c",
+    "confirmations": 49,
+    "issuer_vkey": "113ea03b671f4920210598831952efa2b1709bfd1dd06639c3efab3630ef7257",
+    "nonce_vrf": null,
+    "leader_vrf": null,
+    "vrf_result": {
+      "output": "f297dbcbf54144ae229fd1845239f74ccdd99cab53c0b7df511a2d1b49a1d89a1ece07b8e01feb9c7f18e9fc24be1df4bfd09b446f1eb45bd0782d1eb9605253",
+      "proof": "237acdaaabffd8afa3d145b3c1fde041d34bdc274b2371a839a18aa59932dd7844d5ee476bf07c9f3b384b6fce66909e3abf52e2283d2b75773496be6e1654d1d2dca227efd1258b753f6f2994962500"
+    },
+    "block_body_hash": "2bc964696f61db2faa4fda4fc3ce3043c5d63a07350d7a8a99a86814b641ef3b",
+    "protocol_version": "12.0"
+  },
+  "transaction": {
+    "hash": "9508f02ec98285649476fcd6af875ff3dc5a24dee5aa02f81d4c4ec2e257f4e7",
+    "inputs": [
+      {
+        "tx_hash": "f81345acefee107be45bd5ebfa4945ccce212ed5cd877f3eeb9bedc9137f9c1f",
+        "output_index": 0,
+        "address": "addr_test1wzaflgufv0lqvfv40zxe44j0ydr89zrlengg7sykfujku4cs7wg7x",
+        "stake_address": null,
+        "amount": [
+          {
+            "unit": "lovelace",
+            "policy_id": null,
+            "asset_name": "lovelace",
+            "quantity": "51500000"
+          },
+          {
+            "unit": "ba9fa38963fe062595788d9ad64f234672887fccd08f40964f256e5757414c4c4554",
+            "policy_id": "ba9fa38963fe062595788d9ad64f234672887fccd08f40964f256e57",
+            "asset_name": "WALLET",
+            "quantity": "1"
+          }
+        ],
+        "data_hash": null,
+        "inline_datum": "d8799fa0a0ff",
+        "script_ref": null,
+        "reference_script_hash": null,
+        "inline_datum_json": {
+          "constructor": 0,
+          "fields": [
+            {
+              "map": []
+            },
+            {
+              "map": []
+            }
+          ]
+        }
+      },
+      {
+        "tx_hash": "f81345acefee107be45bd5ebfa4945ccce212ed5cd877f3eeb9bedc9137f9c1f",
+        "output_index": 1,
+        "address": "addr_test1qrtdm3caj45nlu7jjvkv9tsf4rr6edfj63p58qk0khtzy50v5uluegp35pjkt97u5umxpgev770n709a2p5lllxcq5rsxmaws2",
+        "stake_address": "stake_test1urk2w07v5qc6qet9jlw2wdnq5vk008el8j74q60llnvq2pcfldues",
+        "amount": [
+          {
+            "unit": "lovelace",
+            "policy_id": null,
+            "asset_name": "lovelace",
+            "quantity": "145272226"
+          }
+        ],
+        "data_hash": null,
+        "inline_datum": null,
+        "script_ref": null,
+        "reference_script_hash": null,
+        "inline_datum_json": null
+      }
+    ],
+    "outputs": [
+      {
+        "tx_hash": "9508f02ec98285649476fcd6af875ff3dc5a24dee5aa02f81d4c4ec2e257f4e7",
+        "output_index": 0,
+        "address": "addr_test1qrysv2ymxt776vlne7yp5hyhec8yyts2rk8d4nh5ml2famc4fegg6r6s2genl3rpc60c5gafjs3m5kqz6hr4kdn3fznsdh36df",
+        "stake_address": "stake_test1uq25u5ydpag9yvelc3sud8u2yw5egga6tqpdt36mxec53fc9c5fjy",
+        "amount": [
+          {
+            "unit": "lovelace",
+            "policy_id": null,
+            "asset_name": "lovelace",
+            "quantity": "25000000"
+          }
+        ],
+        "data_hash": null,
+        "inline_datum": null,
+        "script_ref": null,
+        "reference_script_hash": null,
+        "inline_datum_json": null
+      },
+      {
+        "tx_hash": "9508f02ec98285649476fcd6af875ff3dc5a24dee5aa02f81d4c4ec2e257f4e7",
+        "output_index": 1,
+        "address": "addr_test1wzaflgufv0lqvfv40zxe44j0ydr89zrlengg7sykfujku4cs7wg7x",
+        "stake_address": null,
+        "amount": [
+          {
+            "unit": "lovelace",
+            "policy_id": null,
+            "asset_name": "lovelace",
+            "quantity": "26500000"
+          },
+          {
+            "unit": "ba9fa38963fe062595788d9ad64f234672887fccd08f40964f256e5757414c4c4554",
+            "policy_id": "ba9fa38963fe062595788d9ad64f234672887fccd08f40964f256e57",
+            "asset_name": "WALLET",
+            "quantity": "1"
+          }
+        ],
+        "data_hash": null,
+        "inline_datum": "d8799fa0a0ff",
+        "script_ref": null,
+        "reference_script_hash": null,
+        "inline_datum_json": {
+          "constructor": 0,
+          "fields": [
+            {
+              "map": []
+            },
+            {
+              "map": []
+            }
+          ]
+        }
+      },
+      {
+        "tx_hash": "9508f02ec98285649476fcd6af875ff3dc5a24dee5aa02f81d4c4ec2e257f4e7",
+        "output_index": 2,
+        "address": "addr_test1qrtdm3caj45nlu7jjvkv9tsf4rr6edfj63p58qk0khtzy50v5uluegp35pjkt97u5umxpgev770n709a2p5lllxcq5rsxmaws2",
+        "stake_address": "stake_test1urk2w07v5qc6qet9jlw2wdnq5vk008el8j74q60llnvq2pcfldues",
+        "amount": [
+          {
+            "unit": "lovelace",
+            "policy_id": null,
+            "asset_name": "lovelace",
+            "quantity": "144782725"
+          }
+        ],
+        "data_hash": null,
+        "inline_datum": null,
+        "script_ref": null,
+        "reference_script_hash": null,
+        "inline_datum_json": null
+      }
+    ]
+  },
+  "addressUtxos": [
+    {
+      "tx_hash": "9508f02ec98285649476fcd6af875ff3dc5a24dee5aa02f81d4c4ec2e257f4e7",
+      "output_index": 0,
+      "address": "addr_test1qrysv2ymxt776vlne7yp5hyhec8yyts2rk8d4nh5ml2famc4fegg6r6s2genl3rpc60c5gafjs3m5kqz6hr4kdn3fznsdh36df",
+      "amount": [
+        {
+          "unit": "lovelace",
+          "quantity": "25000000"
+        }
+      ],
+      "data_hash": null,
+      "inline_datum": null,
+      "reference_script_hash": null,
+      "epoch": 3,
+      "block_number": 53,
+      "block_time": 1797118173,
+      "block": "a7e31be49275798da43bc7e2dc3fd76fad222ee3ba48a3e39de09ec81e536890",
+      "tx_index": 0
+    },
+    {
+      "tx_hash": "9508f02ec98285649476fcd6af875ff3dc5a24dee5aa02f81d4c4ec2e257f4e7",
+      "output_index": 1,
+      "address": "addr_test1wzaflgufv0lqvfv40zxe44j0ydr89zrlengg7sykfujku4cs7wg7x",
+      "amount": [
+        {
+          "unit": "lovelace",
+          "quantity": "26500000"
+        },
+        {
+          "unit": "ba9fa38963fe062595788d9ad64f234672887fccd08f40964f256e5757414c4c4554",
+          "quantity": "1"
+        }
+      ],
+      "data_hash": "1700176a10586283f36a2a925edcb3e44330b0fb91d6dc6552288c20c96ee375",
+      "inline_datum": "d8799fa0a0ff",
+      "reference_script_hash": null,
+      "epoch": 3,
+      "block_number": 53,
+      "block_time": 1797118173,
+      "block": "a7e31be49275798da43bc7e2dc3fd76fad222ee3ba48a3e39de09ec81e536890",
+      "tx_index": 1
+    }
+  ]
+}

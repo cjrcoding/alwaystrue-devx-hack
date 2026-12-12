@@ -132,12 +132,13 @@ async function proof(provider?: YaciProvider) {
   expect(state.input.txHash).toBe(payment.txHash);
   const payouts = outputs.filter(o => o.output.address === restorer.address);
   expect(payouts[0]?.input.txHash).toBe(payment.txHash);
-  expect(payouts.map(o => o.output.amount)).toEqual([[{ unit: "lovelace", quantity: "25000000" }]]);
+  // Yaci may also include asset_name and policy_id. Keep exact asset counts.
+  expect(payouts.map(o => o.output.amount)).toMatchObject([[{ unit: "lovelace", quantity: "25000000" }]]);
   const balance = (u: UTxO) => BigInt(u.output.amount.find(a => a.unit === "lovelace")!.quantity);
   expect(balance(walletUtxo) - balance(state)).toBe(25_000_000n);
-  expect(state.output.amount).toContainEqual({
+  expect(state.output.amount).toContainEqual(expect.objectContaining({
     unit: resolveScriptHash(script.code, script.version) + walletTokenName, quantity: "1",
-  });
+  }));
   if (provider) console.log("Confirmed Approve payment", {
     wallet: address, recipient: restorer.address, lovelace: 25000000, txHash: payment.txHash,
   });
