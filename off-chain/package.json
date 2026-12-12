@@ -28,10 +28,14 @@
     "prestart": "npm run bundle-blueprint",
     "start": "tsx src/cli.ts",
     "pretest": "npm run bundle-blueprint",
+    "preproof:payment": "node scripts/bundle-blueprint.mjs",
+    "proof:payment": "vitest run src/payment.test.ts",
     "test": "vitest run --passWithNoTests"
   },
   "dependencies": {
+    "@contracts-library/meshjs": "0.2.0",
     "@meshsdk/core": "2.0.1",
+    "@meshsdk/core-cst": "2.0.1",
     "dotenv": "^16.4.0"
   },
   "devDependencies": {
