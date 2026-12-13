@@ -10,6 +10,10 @@
 default:
     @just --list
 
+# Local only. GitHub Pages serves the saved receipt without a backend.
+frontend:
+    node frontend/server.mjs --demeter
+
 # --- On-chain (Aiken) ---
 build-on-chain:
     @echo '{{BOLD + CYAN}}▶ on-chain · building · Aiken{{NORMAL}}'

@@ -22,17 +22,66 @@ The payment uses ContractsLibrary Smart Wallet and Settings. The proof runner co
 
 ## Reproduce the demo and checks
 
+**Team member** — [Carlos J. Rivera](https://github.com/cjrcoding)
+
+### Verify the existing payment with Demeter
+
+GitHub Pages always reads the saved receipt. For a fresh read, use Node.js 22+ and
+`just` from the repository root. Supply a Demeter Preprod Blockfrost key as
+`DEMETER_API_KEY` in the server's environment. Alternatively, copy
+[`.env.example`](.env.example) to the ignored `.env.local` and fill it in locally.
+The environment takes precedence. Never put a key in the tracked root `.env`.
+
+```sh
+just frontend
+```
+
+Without `just`, run `node frontend/server.mjs --demeter`. Open
+[the local frontend](http://127.0.0.1:4175/), select **View verified payment**,
+then **Verify live on Demeter Preprod**. The local server checks the network,
+transaction hash, block, script success, wallet input and both payment outputs
+against the saved evidence. It only reads the existing transaction. The key stays
+on the server. **Live verification failed** means the live check did not pass,
+even when the separate saved receipt says **Confirmed**.
+
+### Preprod deployment
+
+| ContractsLibrary script | Preprod address | Policy ID |
+|---|---|---|
+| Smart Wallet (`WALLET`) | `addr_test1wr20z2y8fsflnlrj54xu4h6gk7gn92s0p0cp97vh4rvzjaqmjrnmh` | `d4f128874c13f9fc72a54dcadf48b79132aa0f0bf012f997a8d82974` |
+| Settings (`settings`) | `addr_test1wqa5y4uclv55l2rq0s6hclxgw9zns3rpn3vnx4dnljd9cksrtzhun` | `3b425798fb294fa8607c357c7cc871453844619c593355b3fc9a5c5a` |
+
+| Preprod transaction | Block |
+|---|---:|
+| [Prepare seeds](https://preprod.cardanoscan.io/transaction/80eabc334aa2410c6d0be46e302e80c57991e2dda1a7256c520f3160de30ca0e) | 5523884 |
+| [Launch Settings](https://preprod.cardanoscan.io/transaction/16c9121b610a413d0ffe10cf3715807c93b9721184a5eac46b4fb07a11a2f366) | 5523885 |
+| [Mint WALLET](https://preprod.cardanoscan.io/transaction/2566c92e5a143472988e8b128960102aaab5c8a69746877c646b2c3906858ce8) | 5523886 |
+| [Deposit 50 test ADA](https://preprod.cardanoscan.io/transaction/debc058d6bc20d06b3c9893e5588f043758b279163ac4c33b628663a17693c03) | 5523887 |
+| [Pay restorer 25 test ADA](https://preprod.cardanoscan.io/transaction/dc26066110f781c5f57516b13a58069b3f2da8c020493b74a50a27ad2af22bbf) | 5523889 |
+
+The payment references the Settings output. The addresses and policy IDs match
+the indexed outputs and the scripts derived from the preparation transaction
+in the [Preprod runner](off-chain/scripts/preprod-flow.ts).
+
+### Saved demo and automated tests
+
 With Node.js 22+ installed, run `node frontend/server.mjs` from the repo root and open [localhost](http://127.0.0.1:4173/). The demo uses local artwork, collection data and a saved receipt. Stop the server with Ctrl+C.
 
 Run the receipt tests and offline approval checks from the same directory.
 
 ```sh
-node --test frontend/receipt.test.mjs
+node --test frontend/receipt.test.mjs frontend/demeter.test.mjs
 npm --prefix off-chain ci
 npm --prefix off-chain test -- src/payment.test.ts scripts/preprod-flow.test.ts -t offline
 ```
 
 For a local chain, follow the [Yaci setup and separate Preprod instructions](spec/payment.md). The [Local Yaci receipt](evidence/payment.json) records a different transaction. You can inspect both receipts without submitting anything.
+
+In Linux or WSL with Aiken, Node, npm, just and Yaci DevKit on PATH, run
+`just build` then `CARDANO_INIT_REQUIRE_DEVNET=1 just test`. The initial offline
+pass skips two live tests. After the devnet smoke test, look for both the scaffold
+gift-card round trip and Coheld's **Approve payment on local Yaci** in the second
+pass. The latter logs a fresh payment hash. The ephemeral devnet then shuts down.
 
 <details>
 <summary>Artwork and collection floor sources</summary>
