@@ -80,3 +80,11 @@ rechecks prior hashes and resumes without paying again. If a submission is
 rejected or interrupted before broadcast, it may remain unindexed. Inspect
 the hash and provider response before recovery. Never blindly clear checkpoints.
 The original Local Yaci receipt and proof command are independent.
+
+### Offline threshold variant
+
+The offline payment suite also runs the same compiled Smart Wallet and
+Settings code with five distinct member hashes and a threshold of three.
+Two members fail, including when joined by the nonmember payer. Three
+members pass. Only the Settings datum and test signers change. This
+checks an ADA spend offline. The Preprod proof remains two of three.

@@ -39,11 +39,13 @@ async function indexed(read: () => Promise<UTxO[]>, count = 1) {
   throw new Error("Timed out waiting for indexed outputs");
 }
 
-async function proof(provider?: YaciProvider) {
+async function proof(provider?: YaciProvider, threshold: 2 | 3 = 2) {
   const payer = await account(provider);
-  const friends = await Promise.all([account(), account(), account()]);
+  const memberCount = threshold === 3 ? 5 : 3;
+  const friends = await Promise.all(Array.from({ length: memberCount }, () => account()));
   const restorer = await account();
   const members = friends.map(friend => friend.hash);
+  expect(new Set([...members, payer.hash]).size).toBe(memberCount + 1);
   const admin = { kind: "key" as const, hash: payer.hash };
   const builder = provider ? new TxBuilder({
     provider,
@@ -96,7 +98,7 @@ async function proof(provider?: YaciProvider) {
   });
   const launch = await builder.build(launchParts({
     script: settings, minUtxoLovelace: 2_000_000n, seedUtxo: first, applyAuth: admin,
-    datum: { current: walletConfigToData({ members, threshold: 2 }), next: null, nextApply: null },
+    datum: { current: walletConfigToData({ members, threshold }), next: null, nextApply: null },
   }), options);
   const { state: settingsUtxo } = await settle(launch, settingsScriptAddress(settings));
 
@@ -121,13 +123,15 @@ async function proof(provider?: YaciProvider) {
     script, walletUtxo, settingsUtxo, payoutAddress: restorer.address, signers,
   }), options);
   const walletHash = resolveScriptHash(script.code, script.version);
-  for (const signers of [[members[0]], [members[0], payer.hash]]) {
+  const short = members.slice(0, threshold - 1);
+  for (const signers of [short, [...short, payer.hash]]) {
     await expect(spend(signers)).rejects.toThrow(new RegExp("script evaluation failed: Spend.*Error evaluated\\s+script: " + walletHash));
   }
-  const payment = await spend(members.slice(0, 2));
-  await payment.sign({ signers: friends[0].wallet });
-  expect(payment.missing.map(key => key.keyHash)).toContain(members[1]);
-  await payment.sign({ signers: friends[1].wallet });
+  const payment = await spend(members.slice(0, threshold));
+  for (const friend of friends.slice(0, threshold)) {
+    expect(payment.missing.map(key => key.keyHash)).toContain(friend.hash);
+    await payment.sign({ signers: friend.wallet });
+  }
   const { state, outputs } = await settle(payment, address);
   expect(state.input.txHash).toBe(payment.txHash);
   const payouts = outputs.filter(o => o.output.address === restorer.address);
@@ -145,6 +149,8 @@ async function proof(provider?: YaciProvider) {
 }
 
 it("Approve payment with two of three friends (offline Plutus evaluation)", () => proof(), 60000);
+it("3 of 5 offline: rejects two and two plus a nonmember, accepts three members",
+  () => proof(undefined, 3), 60000);
 it.runIf(indexer || process.env.npm_lifecycle_event === "proof:payment")("Approve payment on local Yaci", async () => {
   for (const url of [indexer, adminUrl]) {
     if (!url || !["localhost", "127.0.0.1", "[::1]"].includes(new URL(url).hostname))

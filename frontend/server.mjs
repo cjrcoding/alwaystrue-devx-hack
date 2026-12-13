@@ -1,3 +1,4 @@
+import { art } from "./catalog.mjs";
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 
@@ -5,7 +6,8 @@ const files = new Map([
   ["/", ["index.html", "text/html"]],
   ["/vault.css", ["vault.css", "text/css"]],
   ["/vault.js", ["vault.js", "text/javascript"]],
-  ["/art.js", ["art.js", "text/javascript"]],
+  ["/catalog.mjs", ["catalog.mjs", "text/javascript"]],
+  ...art.map(({src}) => [src, [src.slice(1), "image/png"]]),
   ["/payment.js", ["payment.js", "text/javascript"]],
   ["/receipt.mjs", ["receipt.mjs", "text/javascript"]],
   ["/evidence/preprod-payment.json", ["../evidence/preprod-payment.json", "application/json"]],
