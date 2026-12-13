@@ -2,7 +2,7 @@ import { verifyReceipt } from "./receipt.mjs";
 
 const element = id => document.getElementById(id);
 try {
-  const response = await fetch("/evidence/preprod-payment.json");
+  const response = await fetch("./evidence/preprod-payment.json");
   if (!response.ok) throw Error("Missing receipt");
   const receipt = verifyReceipt(await response.json());
   document.querySelector(".seal").textContent = "✓";

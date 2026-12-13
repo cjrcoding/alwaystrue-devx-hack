@@ -16,7 +16,8 @@ const vaults = [
 const el = id => document.getElementById(id);
 const ada = n => n.toLocaleString("en-US") + " ADA";
 const piece = id => art[id - 1];
-const photo = id => '<img alt="" src="' + piece(id).src + '">';
+// Catalog routes start with /artwork/. Resolve them within the Pages project.
+const photo = id => '<img alt="" src=".' + piece(id).src + '">';
 const label = id => '<span class="mini">' + photo(id) + piece(id).title + '</span>';
 const approved = new Set();
 let vault = vaults[0];
