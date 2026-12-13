@@ -29,6 +29,8 @@
     "start": "tsx src/cli.ts",
     "pretest": "npm run bundle-blueprint",
     "preproof:payment": "node scripts/bundle-blueprint.mjs",
+    "payer:preprod": "tsx scripts/preprod-payer.ts",
+    "proof:preprod": "tsx scripts/preprod.ts",
     "proof:payment": "vitest run src/payment.test.ts",
     "test": "vitest run --passWithNoTests"
   },
