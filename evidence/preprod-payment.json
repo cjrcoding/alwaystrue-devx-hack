@@ -1,0 +1,114 @@
+{
+  "network": "Preprod",
+  "sources": {
+    "transaction": "Koios Preprod tx_info (normalized inputs and outputs)",
+    "indexedOutputs": "Demeter Preprod proof:preprod (normalized paid and wallet outputs)"
+  },
+  "block": {
+    "height": 5523889,
+    "hash": "2a3323b30a9badd4cb0bd92c79dfc7be567f103237efe6b2677e5022f2ab6713",
+    "slot": 141472195
+  },
+  "transaction": {
+    "hash": "dc26066110f781c5f57516b13a58069b3f2da8c020493b74a50a27ad2af22bbf",
+    "inputs": [
+      {
+        "tx_hash": "debc058d6bc20d06b3c9893e5588f043758b279163ac4c33b628663a17693c03",
+        "output_index": 1,
+        "address": "addr_test1qrkmwzgygwz02craqh72k2fpngdjy23n79reeud290ahe52v0htu4qs4ue52rud8655q7sx0fl0ylyuruuhvhlg552lqr5epmy",
+        "amount": [
+          {
+            "unit": "lovelace",
+            "quantity": "9913361299"
+          }
+        ]
+      },
+      {
+        "tx_hash": "debc058d6bc20d06b3c9893e5588f043758b279163ac4c33b628663a17693c03",
+        "output_index": 0,
+        "address": "addr_test1wr20z2y8fsflnlrj54xu4h6gk7gn92s0p0cp97vh4rvzjaqmjrnmh",
+        "amount": [
+          {
+            "unit": "lovelace",
+            "quantity": "51500000"
+          },
+          {
+            "unit": "d4f128874c13f9fc72a54dcadf48b79132aa0f0bf012f997a8d8297457414c4c4554",
+            "quantity": "1"
+          }
+        ]
+      }
+    ],
+    "outputs": [
+      {
+        "tx_hash": "dc26066110f781c5f57516b13a58069b3f2da8c020493b74a50a27ad2af22bbf",
+        "output_index": 0,
+        "address": "addr_test1qpu0ngk0yr8su2u0v0ws8cm8mh2wj7z3dzmw07elsstn6z0jxrp04698hvflx04gum76rg03vm6h8m8f7r9rqg9r3p6sh3xj65",
+        "amount": [
+          {
+            "unit": "lovelace",
+            "quantity": "25000000"
+          }
+        ]
+      },
+      {
+        "tx_hash": "dc26066110f781c5f57516b13a58069b3f2da8c020493b74a50a27ad2af22bbf",
+        "output_index": 1,
+        "address": "addr_test1wr20z2y8fsflnlrj54xu4h6gk7gn92s0p0cp97vh4rvzjaqmjrnmh",
+        "amount": [
+          {
+            "unit": "lovelace",
+            "quantity": "26500000"
+          },
+          {
+            "unit": "d4f128874c13f9fc72a54dcadf48b79132aa0f0bf012f997a8d8297457414c4c4554",
+            "quantity": "1"
+          }
+        ]
+      },
+      {
+        "tx_hash": "dc26066110f781c5f57516b13a58069b3f2da8c020493b74a50a27ad2af22bbf",
+        "output_index": 2,
+        "address": "addr_test1qrkmwzgygwz02craqh72k2fpngdjy23n79reeud290ahe52v0htu4qs4ue52rud8655q7sx0fl0ylyuruuhvhlg552lqr5epmy",
+        "amount": [
+          {
+            "unit": "lovelace",
+            "quantity": "9912871622"
+          }
+        ]
+      }
+    ]
+  },
+  "indexedOutputs": [
+    {
+      "tx_hash": "dc26066110f781c5f57516b13a58069b3f2da8c020493b74a50a27ad2af22bbf",
+      "block_number": 5523889,
+      "output_index": 0,
+      "address": "addr_test1qpu0ngk0yr8su2u0v0ws8cm8mh2wj7z3dzmw07elsstn6z0jxrp04698hvflx04gum76rg03vm6h8m8f7r9rqg9r3p6sh3xj65",
+      "amount": [
+        {
+          "unit": "lovelace",
+          "quantity": "25000000"
+        }
+      ]
+    },
+    {
+      "tx_hash": "dc26066110f781c5f57516b13a58069b3f2da8c020493b74a50a27ad2af22bbf",
+      "block_number": 5523889,
+      "output_index": 1,
+      "address": "addr_test1wr20z2y8fsflnlrj54xu4h6gk7gn92s0p0cp97vh4rvzjaqmjrnmh",
+      "amount": [
+        {
+          "unit": "lovelace",
+          "quantity": "26500000"
+        },
+        {
+          "unit": "d4f128874c13f9fc72a54dcadf48b79132aa0f0bf012f997a8d8297457414c4c4554",
+          "quantity": "1"
+        }
+      ],
+      "dataHash": "1700176a10586283f36a2a925edcb3e44330b0fb91d6dc6552288c20c96ee375",
+      "plutusData": "d8799fa0a0ff"
+    }
+  ]
+}

@@ -5,7 +5,8 @@ const files = new Map([
   ["/", ["index.html", "text/html"]],
   ["/art.js", ["art.js", "text/javascript"]],
   ["/payment.js", ["payment.js", "text/javascript"]],
-  ["/evidence/payment.json", ["../evidence/payment.json", "application/json"]],
+  ["/receipt.mjs", ["receipt.mjs", "text/javascript"]],
+  ["/evidence/preprod-payment.json", ["../evidence/preprod-payment.json", "application/json"]],
 ]);
 
 createServer(async (req, res) => {

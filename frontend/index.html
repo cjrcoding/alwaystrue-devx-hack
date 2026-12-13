@@ -28,11 +28,18 @@ section{background:#fffefa;border:1px solid #d6dcd3;border-radius:14px;padding:2
 .meta{font-size:14px;margin:8px 0 18px}
 .line{margin:10px 0;font-size:15px}
 b{font-weight:600;text-align:right}
-footer{border-top:1px solid #dbe0d9;margin-top:19px;padding-top:15px}
+details{border-top:1px solid #dbe0d9;margin-top:18px;padding-top:12px}
+summary{cursor:pointer;font-weight:600;font-size:15px;margin-bottom:10px}
+.links{display:flex;gap:8px 20px;flex-wrap:wrap}
 code{display:block;overflow-wrap:anywhere;font:14px/1.5 Consolas,monospace;margin:5px 0 12px}
 a{color:#236151;text-underline-offset:4px;font-weight:600;font-size:14px}
 @media(max-width:900px){main{grid-template-columns:1fr;max-width:570px;gap:32px}canvas{aspect-ratio:5/4;object-fit:cover;height:auto}}
 @media(max-width:520px){header{font-size:12px}.brand{font-size:21px;gap:6px}section{padding:16px}.facts{gap:4%}.facts div+div{padding-left:4%}strong{font-size:16px}.line{font-size:14px}h2{font-size:23px}small{font-size:11px}}
+@media(max-width:520px){
+  header{padding:14px 0}main{padding:20px 0;gap:18px}canvas{aspect-ratio:1.4;object-position:50% 30%}
+  h1{margin:4px 0 10px}.facts{margin:16px 0 20px}section .line{flex-wrap:wrap}
+  .badge{font-size:12px;padding:4px 8px}.links{gap:8px 14px}
+}
 </style>
 <script type="module" src="/art.js"></script>
 <script type="module" src="/payment.js"></script>
@@ -50,9 +57,9 @@ a{color:#236151;text-underline-offset:4px;font-weight:600;font-size:14px}
     <figcaption><i>Stillwater</i><span>Placeholder artwork</span></figcaption>
   </figure>
   <article>
-    <small>Artwork restoration</small>
+    <small>Restoration proposal</small>
     <h1>Stillwater</h1>
-    <p>The friends share a wallet. To pay the restorer, they sign the same transaction agreeing to the amount and recipient.</p>
+    <p>Pay the restorer from the shared wallet. Two friends must sign the same transaction to approve the amount and recipient.</p>
     <div class="facts">
       <div><small>Restoration cost</small><strong>25 test ADA</strong></div>
       <div><small>Approval rule</small><strong>2 of 3 friends required</strong></div>
@@ -60,14 +67,20 @@ a{color:#236151;text-underline-offset:4px;font-weight:600;font-size:14px}
     <section aria-live="polite">
       <div id="message">Checking saved payment evidence…</div>
       <div id="receipt" hidden>
-        <div class="line"><h2>Payment record</h2><span class="badge">✓ Confirmed</span></div>
+        <div class="line"><h2>Payment</h2><span class="badge">✓ Confirmed</span></div>
         <p class="meta" id="source"></p>
         <div class="line">Paid to restorer<b id="paid"></b></div>
         <div class="line">Remaining in wallet<b id="remaining"></b></div>
         <div class="line">Wallet token retained<b id="token"></b></div>
-        <footer><small>Transaction hash</small><code id="hash"></code></footer>
+        <details open>
+          <summary>Transaction details</summary>
+          <small>Transaction hash</small><code id="hash"></code>
+          <div class="links">
+            <a id="explorer" target="_blank" rel="noopener noreferrer">View on Cardanoscan ↗</a>
+            <a href="/evidence/preprod-payment.json" target="_blank" rel="noopener">Saved evidence ↗</a>
+          </div>
+        </details>
       </div>
-      <a href="/evidence/payment.json" target="_blank" rel="noopener">View saved evidence ↗</a>
     </section>
   </article>
 </main>
