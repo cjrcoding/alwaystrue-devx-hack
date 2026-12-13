@@ -1,34 +1,43 @@
-# Coheld
+Coheld is a shared Cardano vault for groups that collect together. Members review proposed actions and approve what can leave the vault.
 
-## Shared Cardano NFT vault
+**[Try Coheld on GitHub Pages](https://cjrcoding.github.io/alwaystrue-devx-hack/)** · No wallet or sign-in required.
 
-Run `node frontend/server.mjs` from the repo root with Node 22+ and open
-[the local demo](http://127.0.0.1:4173/). In PowerShell with the executable
-in `$node`, run `& $node frontend/server.mjs`. Stop it with Ctrl+C.
-The demo needs no wallet, indexer, API key, npm install or network lookup.
+![Night Shift shows the collection, a 680 ADA treasury and an offer for Disco Solaris #0640](docs/coheld.png)
 
-| Demo vault | Rule | Proposed action | Projected ADA | NFTs |
-|---|---|---|---|---|
-| Juniper House | 2 of 3 | Pay Lumen Studio 25 ADA | 1,500 → 1,475 | 3 → 3 |
-| Signal Room | 2 of 3 | Transfer one piece to Nova | 120 → 120 | 3 → 2 |
-| Night Shift | 3 of 5 | Accept 400 ADA less 10 fees and 20 royalties | 680 → 1,050 | 6 → 5 |
+## Try three group decisions
 
-Choose a vault, open a piece or select the primary action. In Signal Room,
-open a different NFT and choose **Select for transfer** to change the proposal. Use the buttons,
-arrow keys or horizontal swipes to review terms, projected holdings and
-member approvals. Only the final button simulates an approval. Reset it
-on the last slide. No proposal executes. Fees for network transactions
-would come from a separate payer. Figures are illustrative.
+1. **Juniper House · Pay from treasury.** Review a 25 ADA payment to Lumen Studio. The projected balance drops from 1,500 to 1,475 ADA. All three NFTs stay.
+2. **Signal Room · Transfer an NFT.** Open another piece and choose **Select for transfer**. Check which NFT would go to Nova and which two would stay. A separate fee payer keeps the treasury at 120 ADA.
+3. **Night Shift · Review buyer offer.** Follow the 400 ADA offer through a 10 ADA fee and 20 ADA in royalties. The vault would receive 370 ADA, bringing its treasury to 1,050 ADA.
 
-**Artwork options** swaps a piece with one outside the three collections.
-A swap resets that vault's walkthrough to its initial votes. Refresh to
-restore all demo defaults. Edit scenarios and estimates in
-[frontend/vault.js](frontend/vault.js). The [catalog](frontend/catalog.mjs)
-records the 24 public artworks' policy IDs, asset names in hex and IPFS
-sources. The artwork belongs to its respective creators. Inclusion in a
-mock vault does not establish custody or transfer rights.
+Use the buttons, arrow keys or a swipe to review the terms and projected holdings. Simulate the final approval, then reset it on the last slide. **Artwork options** lets you swap pieces. Each vault tracks its own demo approvals.
 
-### Collection floors
+## What has been verified?
+
+- **Confirmed on Cardano Preprod · 2 of 3.** Two automated member keys authorized a 25 test ADA restoration payment. The continuing wallet retained 26.5 test ADA and one WALLET identity token. Choose **View verified payment** in any vault, inspect the [saved receipt](evidence/preprod-payment.json) or [check the transaction on Cardanoscan](https://preprod.cardanoscan.io/transaction/dc26066110f781c5f57516b13a58069b3f2da8c020493b74a50a27ad2af22bbf).
+- **Verified offline · 3 of 5.** The compiled Plutus validator rejected two members alone and two members plus a nonmember. Three members passed. This configuration has no live receipt.
+- **Simulated in the browser.** All three walkthroughs preview outcomes. They collect no signatures and submit no transactions. NFT custody, selective transfers, independent wallet approvals and marketplace settlement still need testing.
+
+The payment uses ContractsLibrary Smart Wallet and Settings. The proof runner controls the test keys and administers membership. The validator checks the signer threshold. The signed transaction specifies the recipient and amount. See the [payment specification](spec/payment.md) for the trust assumptions.
+
+## Reproduce the demo and checks
+
+With Node.js 22+ installed, run `node frontend/server.mjs` from the repo root and open [localhost](http://127.0.0.1:4173/). The demo uses local artwork, collection data and a saved receipt. Stop the server with Ctrl+C.
+
+Run the receipt tests and offline approval checks from the same directory.
+
+```sh
+node --test frontend/receipt.test.mjs
+npm --prefix off-chain ci
+npm --prefix off-chain test -- src/payment.test.ts scripts/preprod-flow.test.ts -t offline
+```
+
+For a local chain, follow the [Yaci setup and separate Preprod instructions](spec/payment.md). The [Local Yaci receipt](evidence/payment.json) records a different transaction. You can inspect both receipts without submitting anything.
+
+<details>
+<summary>Artwork and collection floor sources</summary>
+
+The [catalog](frontend/catalog.mjs) records policy IDs, asset names in hex and IPFS sources for 24 artworks. Rights remain with the respective creators. Inclusion in the demo does not establish custody or transfer rights.
 
 The [local snapshot](frontend/floors.mjs) matches JamOnBread collections by
 policy ID. These are the lowest collection asking prices observed on
@@ -53,34 +62,10 @@ The pixl.page preview uses a still frame.
 | [Tavern Squad](https://jamonbread.io/collections/2d01b3496fd22b1a61e6227c27250225b1186e5ebae7360b1fc5392c) | 40.15508 | 11:57:40 |
 | [The Mallard Order](https://jamonbread.io/collections/901ba6e9831b078e131a1cc403d6139af21bda255cea6c9f770f4834) | 95 | 11:57:41 |
 
-### What is verified
+</details>
 
-**View verified payment** opens a [saved Preprod payment](evidence/preprod-payment.json)
-for 25 test ADA authorized by two automated member keys. The wallet kept
-26.5 test ADA and its WALLET identity token. See the
-[Cardanoscan record](https://preprod.cardanoscan.io/transaction/dc26066110f781c5f57516b13a58069b3f2da8c020493b74a50a27ad2af22bbf),
-[Local Yaci receipt](evidence/payment.json) and [payment spec](spec/payment.md).
-The receipt concerns ADA only. It does not prove NFT custody, independent
-member signatures or marketplace settlement.
-
-Run `node --test frontend/receipt.test.mjs`. For offline Plutus evaluation
-after `npm --prefix off-chain ci`, run
-`npm --prefix off-chain test -- src/payment.test.ts -t offline`.
-Both 2-of-3 and 3-of-5 are evaluated offline. Only 2-of-3 has a Preprod receipt.
-
-### Roadmap
-
-1. Deposit three disposable NFTs and test ADA on Preprod. Reject a one-member
-   transfer, then move one NFT with two approvals. Verify the other two,
-   treasury and WALLET token stay. Separately spend ADA and keep all three NFTs.
-2. Test deposits, selective transfers and ADA spends at 15, 25 and 50 NFTs
-   across multiple policies. Record size, execution budget and minimum ADA.
-   If needed, investigate multiple outputs protected by the same rule.
-3. Let members review and sign the same proposed transaction in separate wallets.
-4. Settle one specific marketplace offer with net proceeds returning to the vault.
-   Distinguish floor asks from eligible offers, recheck before execution and
-   require renewed approval for terms outside authorization. Then add listings,
-   cancellations, batch and full-collection actions.
+<details>
+<summary>Developer setup and repository structure</summary>
 
 A Cardano protocol project generated by [cardano-init](https://github.com/input-output-hk/cardano-init).
 
@@ -138,11 +123,12 @@ The `devnet/` directory runs a local throwaway chain via Yaci DevKit. `just test
 just test-integration
 ```
 
-## Network
+</details>
 
-The active network is controlled by a single variable — `CARDANO_NETWORK` in [`.env`](.env) — which every component reads at runtime. This project is generated for **preview**:
+## Roadmap to Mainnet
 
-```bash
-CARDANO_NETWORK=preview
-```
-To target a different network, edit that one line to `preview`, `preprod`, or `mainnet` and re-run your component's `just` task. Public networks also require a [Demeter](https://demeter.run) API key for that network (`DEMETER_API_KEY`) — set it alongside `CARDANO_NETWORK` in `.env`.
+1. **Prove shared spending — complete.** A 2-of-3 ADA payment confirmed on Preprod. The 3-of-5 approval rule passed offline.
+2. **Prove NFT custody and transfer on Preprod — next.** Deposit three test NFTs and test ADA. Verify that one approval fails and two can transfer one NFT. Check that the other two NFTs, treasury and WALLET token stay in the vault. Verify that an ADA spend preserves all three NFTs. Then test collections of 15, 25 and 50 NFTs across multiple policies.
+3. **Connect wallets for independent approvals.** Start with Lace or Eternl. Have two people independently review and sign the same Preprod proposal. Verify both signatures and the resulting outputs.
+4. **Settle one NFT offer on Preprod.** Verify that the buyer receives the NFT and the vault receives the agreed net ADA. Test expired offers and require fresh approval when terms change outside the agreed limits.
+5. **Run a limited mainnet pilot.** Before using real assets, review signer and admin permissions, get an independent security review and test recovery. Start with one project-funded vault and an explicit asset limit. Expand to other collectors only after verifying the pilot.
