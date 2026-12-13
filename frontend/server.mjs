@@ -7,7 +7,8 @@ const files = new Map([
   ["/vault.css", ["vault.css", "text/css"]],
   ["/vault.js", ["vault.js", "text/javascript"]],
   ["/catalog.mjs", ["catalog.mjs", "text/javascript"]],
-  ...art.map(({src}) => [src, [src.slice(1), "image/png"]]),
+  ["/floors.mjs", ["floors.mjs", "text/javascript"]],
+  ...art.map(({src}) => [src, [src.slice(1), src.endsWith(".webp") ? "image/webp" : "image/png"]]),
   ["/payment.js", ["payment.js", "text/javascript"]],
   ["/receipt.mjs", ["receipt.mjs", "text/javascript"]],
   ["/evidence/preprod-payment.json", ["../evidence/preprod-payment.json", "application/json"]],
@@ -18,7 +19,7 @@ createServer(async (req, res) => {
   if (!file || req.method !== "GET") return res.writeHead(404).end();
   try {
     const body = await readFile(new URL(file[0], import.meta.url));
-    res.writeHead(200, { "Content-Type": file[1] + "; charset=utf-8", "Cache-Control": "no-store" });
+    res.writeHead(200, { "Content-Type": file[1], "Cache-Control": file[1].startsWith("image/") ? "private, max-age=300" : "no-store" });
     res.end(body);
   } catch {
     res.writeHead(404).end();

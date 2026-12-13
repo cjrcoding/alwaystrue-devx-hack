@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Shared vault · AlwaysTrue</title>
+<title>Coheld · Shared NFT vaults</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="/vault.css">
 <script type="module" src="/vault.js"></script>
@@ -11,22 +11,23 @@
 </head>
 <body>
 <header><div class="wrap bar">
-  <div class="brand"><svg width="34" height="34" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-    <circle cx="13" cy="21" r="11"/><circle cx="23" cy="21" r="11"/><circle cx="18" cy="12" r="11"/>
-  </svg>AlwaysTrue</div>
-  <nav><span>Cardano demo</span><button data-proof>Payment proof <span aria-hidden="true">↗</span></button></nav>
+  <div class="brand"><svg width="38" height="38" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.4" aria-hidden="true">
+    <rect x="4" y="5" width="23" height="23" rx="6"/>
+    <rect x="13" y="12" width="23" height="23" rx="6" transform="rotate(12 24 24)"/>
+  </svg>Coheld</div>
+  <nav class="switch" id="switch" aria-label="Choose a demo vault"></nav>
+  <button data-proof>View verified payment <span aria-hidden="true">↗</span></button>
 </div></header>
 <main class="wrap">
-  <nav class="switch" id="switch" aria-label="Choose a demo vault"></nav>
   <section class="overview">
     <div>
-      <small>Shared vault · Demo</small>
+      <small>Cardano vault · Demo</small>
       <h1 id="name"></h1>
       <div class="members"><div class="faces" id="faces"></div><span id="people"></span></div>
     </div>
     <div class="stats">
-      <div><small>ADA treasury</small><strong id="balance"></strong></div>
-      <div><small>Approval rule</small><strong id="rule"></strong></div>
+      <div><small>Demo treasury</small><strong id="balance"></strong></div>
+      <div><small>Approval rule</small><strong id="rule"></strong><span id="ruleNote"></span></div>
     </div>
   </section>
   <div class="layout">
@@ -36,21 +37,21 @@
       <p class="note" id="disclaimer"></p>
     </section>
     <aside>
-      <small>Active proposal</small>
+      <small>Simulated proposal</small>
       <h2 id="action"></h2>
       <div id="subject"></div>
       <p id="summary"></p>
       <div class="meter" id="meter"></div>
       <div class="status" id="status"></div>
-      <button class="primary" id="review">Review proposal →</button>
+      <button class="primary" id="review"></button>
     </aside>
   </div>
   <button class="activity" data-proof>
     <span class="seal" aria-hidden="true">·</span>
-    <span><small>Verified activity · Preprod</small><strong>Restoration payment</strong></span>
+    <span><small>2 of 3 · Cardano Preprod</small><strong>Verified restoration payment</strong></span>
     <span id="activityAmount"></span><span class="arrow" aria-hidden="true">↗</span>
   </button>
-  <p class="note">The saved payment is separate from these demo vaults. It proves an ADA spend only.</p>
+  <p class="note">The saved payment proves a 2-of-3 ADA spend. The 3-of-5 rule was verified offline. NFT transfers and sales are simulations.</p>
 </main>
 <dialog id="sale" aria-labelledby="title">
   <form method="dialog"><button class="close" aria-label="Close proposal">×</button></form>
@@ -98,7 +99,7 @@
         <div><dt>Remaining in wallet</dt><dd id="remaining"></dd></div>
         <div><dt>Wallet token retained</dt><dd id="token"></dd></div>
       </dl>
-      <p>Two automated member keys approved this test payment. The WALLET token identifies the smart wallet. This proof covers neither NFT custody nor a marketplace sale.</p>
+      <p>Two of three member keys signed this test payment automatically. WALLET identifies the continuing smart wallet. The proof covers an ADA spend only.</p>
       <h3>Transaction details</h3>
       <small>Transaction hash</small><code id="hash"></code>
       <div class="links">
