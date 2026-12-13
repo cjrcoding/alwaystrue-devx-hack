@@ -1,16 +1,24 @@
 # alwaystrue-devx-hack
 
-## Run the restoration screen
+## Run the shared NFT vault demo
 
 From the repository root with Node.js 22 or later, run `node frontend/server.mjs`.
 If PowerShell already has the Node executable in `$node`, use
 `& $node frontend/server.mjs`. Open [the local preview](http://127.0.0.1:4173/)
 and press Ctrl+C in the terminal to stop it. Run `node --test frontend/receipt.test.mjs`
 to check the receipt and invalid evidence cases. No npm install, API key, wallet
-or devnet is needed for this read-only screen.
+or devnet is needed to explore the demo.
 
-Stillwater is placeholder artwork. The [approval rule](spec/payment.md) requires
-two of three friends. The demo used two automated member keys. The screen
+Choose Stillwater, Phase Shift or Portico to review a simulated sale. The
+three NFTs are placeholders. Compare the proposed transfer, the other two
+pieces and the projected change to the illustrative 120 ADA treasury.
+Ari has approved each proposal. Try the second approval as Jo, then reset it
+or refresh the page. No assets move and no wallet signatures are collected.
+
+Open **Payment proof** for a separate, confirmed Preprod restoration expense.
+Two automated member keys authorized this ADA transfer under the
+[approval rule](spec/payment.md). It does not demonstrate NFT custody,
+independent user approvals or marketplace settlement. The screen
 checks the [saved Preprod receipt](evidence/preprod-payment.json) locally,
 comparing the Demeter proof outputs with Koios transaction inputs and outputs.
 It shows the balance immediately after the payment. Open **Transaction details**

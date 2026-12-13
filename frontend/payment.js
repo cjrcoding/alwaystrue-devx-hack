@@ -5,6 +5,8 @@ try {
   const response = await fetch("/evidence/preprod-payment.json");
   if (!response.ok) throw Error("Missing receipt");
   const receipt = verifyReceipt(await response.json());
+  document.querySelector(".seal").textContent = "✓";
+  element("activityAmount").textContent = receipt.paid + " test ADA";
   element("source").textContent = "Cardano " + receipt.network + " · Block " + receipt.height.toLocaleString("en-US");
   element("paid").textContent = receipt.paid + " test ADA";
   element("remaining").textContent = receipt.remaining + " test ADA";

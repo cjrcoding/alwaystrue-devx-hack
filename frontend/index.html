@@ -3,86 +3,97 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Stillwater · AlwaysTrue</title>
+<title>Shared vault · AlwaysTrue</title>
 <link rel="icon" href="data:,">
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#f8f7f2;color:#1c332f;font:16px/1.5 "Segoe UI",sans-serif}
-header,main{width:min(1150px,90%);margin:auto}
-header,.brand,figcaption,.line,.facts{display:flex;align-items:center;justify-content:space-between;gap:12px}
-header{padding:22px 0;border-bottom:1px solid #cdd3ca;color:#52645e;font-size:14px}
-.brand{font:bold 25px Georgia;color:#163b34;letter-spacing:-1px}
-main{display:grid;grid-template-columns:1.05fr 1fr;gap:6%;align-items:center;padding:clamp(36px,6vh,76px) 0}
-figure,article{min-width:0;margin:0}
-canvas{width:100%;display:block;border-radius:5px}
-figcaption{font-size:13px;color:#566360;margin-top:12px}
-small{font-size:12px;text-transform:uppercase;letter-spacing:1.6px;font-weight:650;color:#526963}
-h1,h2{font:normal clamp(50px,5.6vw,80px)/1 Georgia,serif;letter-spacing:-.05em;margin:10px 0 16px}
-h2{font-size:28px;letter-spacing:-.035em;margin:0}
-p{color:#53635e;margin:0;max-width:48ch}
-.facts{margin:26px 0 32px;justify-content:start;gap:8%}
-.facts div+div{border-left:1px solid #cad3cb;padding-left:8%}
-strong{display:block;font-size:18px;font-weight:600;margin-top:4px}
-section{background:#fffefa;border:1px solid #d6dcd3;border-radius:14px;padding:24px}
-.badge{background:#dfefe4;color:#165e43;padding:5px 11px;border-radius:20px;font-size:13px;font-weight:600}
-.meta{font-size:14px;margin:8px 0 18px}
-.line{margin:10px 0;font-size:15px}
-b{font-weight:600;text-align:right}
-details{border-top:1px solid #dbe0d9;margin-top:18px;padding-top:12px}
-summary{cursor:pointer;font-weight:600;font-size:15px;margin-bottom:10px}
-.links{display:flex;gap:8px 20px;flex-wrap:wrap}
-code{display:block;overflow-wrap:anywhere;font:14px/1.5 Consolas,monospace;margin:5px 0 12px}
-a{color:#236151;text-underline-offset:4px;font-weight:600;font-size:14px}
-@media(max-width:900px){main{grid-template-columns:1fr;max-width:570px;gap:32px}canvas{aspect-ratio:5/4;object-fit:cover;height:auto}}
-@media(max-width:520px){header{font-size:12px}.brand{font-size:21px;gap:6px}section{padding:16px}.facts{gap:4%}.facts div+div{padding-left:4%}strong{font-size:16px}.line{font-size:14px}h2{font-size:23px}small{font-size:11px}}
-@media(max-width:520px){
-  header{padding:14px 0}main{padding:20px 0;gap:18px}canvas{aspect-ratio:1.4;object-position:50% 30%}
-  h1{margin:4px 0 10px}.facts{margin:16px 0 20px}section .line{flex-wrap:wrap}
-  .badge{font-size:12px;padding:4px 8px}.links{gap:8px 14px}
-}
-</style>
-<script type="module" src="/art.js"></script>
+<link rel="stylesheet" href="/vault.css">
+<script type="module" src="/vault.js"></script>
 <script type="module" src="/payment.js"></script>
 </head>
 <body>
-<header>
-  <div class="brand"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+<div id="prints" hidden>
+  <canvas width="1200" height="1350"></canvas>
+  <canvas width="1200" height="1350"></canvas>
+  <canvas width="1200" height="1350"></canvas>
+</div>
+<header><div class="wrap bar">
+  <div class="brand"><svg width="34" height="34" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
     <circle cx="13" cy="21" r="11"/><circle cx="23" cy="21" r="11"/><circle cx="18" cy="12" r="11"/>
   </svg>AlwaysTrue</div>
-  Shared collection
-</header>
-<main>
-  <figure>
-    <canvas width="1200" height="1350" role="img" aria-label="An orange sun above misty blue mountains and a still lake"></canvas>
-    <figcaption><i>Stillwater</i><span>Placeholder artwork</span></figcaption>
-  </figure>
-  <article>
-    <small>Restoration proposal</small>
-    <h1>Stillwater</h1>
-    <p>Pay the restorer from the shared wallet. Two friends must sign the same transaction to approve the amount and recipient.</p>
-    <div class="facts">
-      <div><small>Restoration cost</small><strong>25 test ADA</strong></div>
-      <div><small>Approval rule</small><strong>2 of 3 friends required</strong></div>
-    </div>
-    <section aria-live="polite">
-      <div id="message">Checking saved payment evidence…</div>
-      <div id="receipt" hidden>
-        <div class="line"><h2>Payment</h2><span class="badge">✓ Confirmed</span></div>
-        <p class="meta" id="source"></p>
-        <div class="line">Paid to restorer<b id="paid"></b></div>
-        <div class="line">Remaining in wallet<b id="remaining"></b></div>
-        <div class="line">Wallet token retained<b id="token"></b></div>
-        <details open>
-          <summary>Transaction details</summary>
-          <small>Transaction hash</small><code id="hash"></code>
-          <div class="links">
-            <a id="explorer" target="_blank" rel="noopener noreferrer">View on Cardanoscan ↗</a>
-            <a href="/evidence/preprod-payment.json" target="_blank" rel="noopener">Saved evidence ↗</a>
-          </div>
-        </details>
+  <nav><span>Cardano demo</span><button data-proof>Payment proof <span aria-hidden="true">↗</span></button></nav>
+</div></header>
+<main class="wrap">
+  <section class="overview">
+    <div>
+      <small>Collector demo</small>
+      <h1>Shared vault</h1>
+      <div class="members">
+        <div class="faces" aria-label="Ari, Jo and Sam"><i>A</i><i>J</i><i>S</i></div>
+        <span>3 members</span><span class="divider"></span><b>2 of 3 approvals required</b>
       </div>
-    </section>
-  </article>
+    </div>
+    <aside>
+      <svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M21 8V6H5a2 2 0 0 1 0-4h13v4M3 4v15a2 2 0 0 0 2 2h16V8M21 11h-5a2.5 2.5 0 0 0 0 5h5z"/></svg>
+      <small>ADA treasury</small>
+      <div class="balance"><span id="balance"></span> <span>ADA</span></div>
+      <p>Simulated balance · Separate from NFTs</p>
+    </aside>
+  </section>
+  <section>
+    <div class="heading"><h2>Collection <sup>03</sup></h2><p>Placeholder NFTs · Select a piece to review a sale</p></div>
+    <div class="gallery" id="gallery"></div>
+  </section>
+  <button class="activity" data-proof>
+    <span class="seal" aria-hidden="true">·</span>
+    <span><small>Preprod activity</small><strong>Restoration payment</strong></span>
+    <span id="activityAmount"></span><span class="arrow" aria-hidden="true">↗</span>
+  </button>
+  <p class="note">The vault and sales are simulated. The saved Preprod payment shows an ADA transfer only.</p>
 </main>
+<dialog id="sale" aria-labelledby="title">
+  <form method="dialog"><button class="close" aria-label="Close sale">×</button></form>
+  <div class="review">
+    <div id="selected"></div>
+    <div class="terms">
+      <small>Simulated sale proposal</small>
+      <h2 id="title"></h2>
+      <p>Send this NFT to the demo buyer. The buyer would pay the shared ADA treasury.</p>
+      <dl>
+        <div><dt>Leaving the vault</dt><dd id="outgoing"></dd></div>
+        <div><dt>Illustrative proceeds</dt><dd id="price"></dd></div>
+        <div><dt>Treasury after sale</dt><dd id="after"></dd></div>
+      </dl>
+      <small>Remaining collection</small>
+      <div id="remainingArt"></div>
+      <div class="progress" aria-live="polite">
+        <strong id="count"></strong><p id="approvers"></p>
+      </div>
+      <button id="approve"></button>
+      <p class="note">Simulation only. No signatures collected. Sale not executed.</p>
+    </div>
+  </div>
+</dialog>
+<dialog id="proof" aria-labelledby="proofTitle">
+  <form method="dialog"><button class="close" aria-label="Close proof">×</button></form>
+  <section class="terms">
+    <small>Saved treasury activity</small>
+    <h2 id="proofTitle">Restoration payment</h2>
+    <div id="message">Checking saved payment evidence…</div>
+    <div id="receipt" hidden>
+      <strong>✓ Confirmed</strong> <span id="source"></span>
+      <dl>
+        <div><dt>Paid to restorer</dt><dd id="paid"></dd></div>
+        <div><dt>Remaining in wallet</dt><dd id="remaining"></dd></div>
+        <div><dt>Wallet token retained</dt><dd id="token"></dd></div>
+      </dl>
+      <p>Two automated member keys approved this test payment. The WALLET token identifies the smart wallet. This proof covers neither NFT custody nor a marketplace sale.</p>
+      <h3>Transaction details</h3>
+      <small>Transaction hash</small><code id="hash"></code>
+      <div class="links">
+        <a id="explorer" target="_blank" rel="noopener noreferrer">View on Cardanoscan ↗</a>
+        <a href="/evidence/preprod-payment.json" target="_blank" rel="noopener">Saved evidence ↗</a>
+      </div>
+    </div>
+  </section>
+</dialog>
 </body>
 </html>

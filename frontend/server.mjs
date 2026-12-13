@@ -3,6 +3,8 @@ import { readFile } from "node:fs/promises";
 
 const files = new Map([
   ["/", ["index.html", "text/html"]],
+  ["/vault.css", ["vault.css", "text/css"]],
+  ["/vault.js", ["vault.js", "text/javascript"]],
   ["/art.js", ["art.js", "text/javascript"]],
   ["/payment.js", ["payment.js", "text/javascript"]],
   ["/receipt.mjs", ["receipt.mjs", "text/javascript"]],
